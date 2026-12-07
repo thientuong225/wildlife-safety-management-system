@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>WSMS – Bản đồ GIS</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        /* MAP NGANG – RỘNG, THẤP */
+        #map {
+            width: 100%;
+            height: 360px;          /* 👈 THẤP → THÀNH HÌNH CHỮ NHẬT NGANG */
+            border-radius: 8px;
+        }
+
+        .legend {
+            background: white;
+            padding: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            border-radius: 4px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin-right: 6px;
+        }
+
+        .high { background: red; }
+        .medium { background: orange; }
+        .low { background: green; }
+    </style>
+</head>
+<body class="gis-page">
+
+<!-- HEADER -->
+<div class="header">
+    WSMS – Bản đồ phân bố nguy cơ (GIS)
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+   <a href="index.html">Trang chủ</a>
+    <a href="record.html">Ghi nhận</a>
+    <a href="lookup.html">Tra cứu</a>
+    <a href="strike.html">Sự cố va chạm</a>
+    <a href="gis.html">GIS</a>
+    <a href="dashboard.html">Dashboard</a>
+</div>
+
+<!-- MAIN -->
+<div class="main gis-page">
+
+    <!-- CONTENT RỘNG -->
+    <div class="content" style="max-width: 1500px;">
+
+        <div class="card" style="width:100%;">
+            <h3>Bản đồ điểm nóng chim & sự cố</h3>
+
+            <!-- MAP NẰM NGANG -->
+            <div id="map"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* ======================
+   INIT MAP
+====================== */
+const map = L.map("map").setView([10.0452, 105.7469], 14); // Cần Thơ
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: ""
+}).addTo(map);
+
+/* ======================
+   LEGEND
+====================== */
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = function () {
+    const div = L.DomUtil.create("div", "legend");
+    div.innerHTML = `
+        <div><span class="dot high"></span>Nguy cơ cao</div>
+        <div><span class="dot medium"></span>Nguy cơ trung bình</div>
+        <div><span class="dot low"></span>Nguy cơ thấp</div>
+    `;
+    return div;
+};
+legend.addTo(map);
+
+/* ======================
+   DEMO DATA
+====================== */
+const points = [
+    { lat: 10.047, lng: 105.747, level: "high", text: "Chim xuất hiện nhiều – Đầu 25R" },
+    { lat: 10.043, lng: 105.750, level: "medium", text: "Quan sát chim – Sân đỗ A2" },
+    { lat: 10.050, lng: 105.742, level: "low", text: "Ít xuất hiện" }
+];
+
+/* ======================
+   ADD POINTS
+====================== */
+points.forEach(p => {
+    const color =
+        p.level === "high" ? "red" :
+        p.level === "medium" ? "orange" : "green";
+
+    L.circleMarker([p.lat, p.lng], {
+        radius: 7,
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.7
+    })
+    .addTo(map)
+    .bindPopup(p.text);
+});
+</script>
+
+</body>
+</html>

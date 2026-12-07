@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>WSMS – Tra cứu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header">WSMS – Tra cứu dữ liệu</div>
+
+<div class="sidebar">
+    <a href="index.html">Trang chủ</a>
+    <a href="record.html">Ghi nhận</a>
+    <a href="lookup.html">Tra cứu</a>
+    <a href="strike.html">Sự cố va chạm</a>
+    <a href="gis.html">GIS</a>
+    <a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="main">
+<div class="content">
+
+<!-- ================= PL1 ================= -->
+<div class="card">
+<h3>PL1 – Quan sát hiện trường</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Thời gian</th>
+<th>Khu vực</th>
+<th>Loài</th>
+<th>Số lượng</th>
+<th>Xóa</th>
+</tr>
+</thead>
+<tbody id="pl1"></tbody>
+</table>
+</div>
+
+<!-- ================= PL2 ================= -->
+<div class="card">
+<h3>PL2 – Tổ chim</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Khu vực</th>
+<th>Vị trí</th>
+<th>Loài</th>
+<th>Tình trạng</th>
+<th>Xóa</th>
+</tr>
+</thead>
+<tbody id="pl2"></tbody>
+</table>
+</div>
+
+<!-- ================= PL4 ================= -->
+<div class="card">
+<h3>PL4 – Biện pháp kiểm soát</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>PL1 ID</th>
+<th>Thời gian</th>
+<th>Biện pháp</th>
+<th>Kết quả</th>
+<th>Xóa</th>
+</tr>
+</thead>
+<tbody id="pl4"></tbody>
+</table>
+</div>
+
+<!-- ================= PL5 ================= -->
+<div class="card">
+<h3>PL5 – Sự cố va chạm</h3>
+<table class="table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Thời gian</th>
+<th>Chuyến bay</th>
+<th>Tàu bay</th>
+<th>Giai đoạn</th>
+<th>Loài</th>
+<th>Thiệt hại</th>
+<th>Xóa</th>
+</tr>
+</thead>
+<tbody id="pl5"></tbody>
+</table>
+</div>
+
+<!-- EXPORT -->
+<div class="card">
+<button onclick="exportExcel()">
+Xuất báo cáo tổng hợp (PL1 + PL2 + PL4 + PL5)
+</button>
+</div>
+
+</div>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5001";
+
+/* ================= PL1 ================= */
+fetch(API + "/pl1").then(r=>r.json()).then(d=>{
+  d.forEach(x=>{
+    pl1.innerHTML += `
+    <tr>
+      <td>${x[0]}</td>
+      <td>${x[1]}</td>
+      <td>${x[2]}</td>
+      <td>${x[3]}</td>
+      <td>${x[4]}</td>
+      <td><button onclick="delPL1(${x[0]})">X</button></td>
+    </tr>`;
+  });
+});
+
+/* ================= PL2 ================= */
+fetch(API + "/pl2").then(r=>r.json()).then(d=>{
+  d.forEach(x=>{
+    pl2.innerHTML += `
+    <tr>
+      <td>${x[0]}</td>
+      <td>${x[1]}</td>
+      <td>${x[2]}</td>
+      <td>${x[3]}</td>
+      <td>${x[4]}</td>
+      <td><button onclick="delPL2(${x[0]})">X</button></td>
+    </tr>`;
+  });
+});
+
+/* ================= PL4 ================= */
+fetch(API + "/pl4").then(r=>r.json()).then(d=>{
+  d.forEach(x=>{
+    pl4.innerHTML += `
+    <tr>
+      <td>${x[0]}</td>
+      <td>${x[1]}</td>
+      <td>${x[2]}</td>
+      <td>${x[3]}</td>
+      <td>${x[4]}</td>
+      <td><button onclick="delPL4(${x[0]})">X</button></td>
+    </tr>`;
+  });
+});
+
+/* ================= PL5 ================= */
+fetch(API + "/pl5").then(r=>r.json()).then(d=>{
+  d.forEach(x=>{
+    pl5.innerHTML += `
+    <tr>
+      <td>${x[0]}</td>
+      <td>${x[8]}</td>
+      <td>${x[1]}</td>
+      <td>${x[2]}</td>
+      <td>${x[3]}</td>
+      <td>${x[4]}</td>
+      <td>${x[5]}</td>
+      <td><button onclick="delPL5(${x[0]})">X</button></td>
+    </tr>`;
+  });
+});
+
+/* ================= DELETE ================= */
+function delPL1(id){
+  if(confirm("Xóa PL1?")){
+    fetch(API + "/pl1/" + id, {method:"DELETE"}).then(()=>location.reload());
+  }
+}
+function delPL2(id){
+  if(confirm("Xóa PL2?")){
+    fetch(API + "/pl2/" + id, {method:"DELETE"}).then(()=>location.reload());
+  }
+}
+function delPL4(id){
+  if(confirm("Xóa PL4?")){
+    fetch(API + "/pl4/" + id, {method:"DELETE"}).then(()=>location.reload());
+  }
+}
+function delPL5(id){
+  if(confirm("Xóa PL5?")){
+    fetch(API + "/pl5/" + id, {method:"DELETE"}).then(()=>location.reload());
+  }
+}
+
+/* ================= EXPORT ================= */
+function exportExcel(){
+  window.open(API + "/export/report/excel");
+}
+</script>
+
+</body>
+</html>

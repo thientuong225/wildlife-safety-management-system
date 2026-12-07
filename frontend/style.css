@@ -1,0 +1,232 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    overflow-y: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #003366;
+    color: white;
+    padding: 0 30px;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    z-index: 100;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 220px;
+    height: calc(100vh - 60px);
+    background: #1f2933;
+    color: white;
+    overflow-y: auto;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    background: #374151;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.main {
+    margin-left: 220px;
+    padding-top: 100px;        /* ✅ TÁCH XA HEADER RÕ RÀNG */
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    min-height: calc(100vh - 60px);
+}
+
+/* Dải nền phải */
+.right-panel {
+    background: #e9f1f7;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =========================
+   CARD / SECTION
+========================= */
+.card,
+.section {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+/* ✅ ĐẨY CARD ĐẦU TIÊN XUỐNG THÊM */
+.content > .card:first-child,
+.content > .section:first-child {
+    margin-top: 20px;
+}
+
+/* =========================
+   GIS PAGE
+========================= */
+.gis-page .content {
+    max-width: 1400px;
+}
+
+.gis-page #map {
+    width: 100%;
+    height: 420px;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: block;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #bdbdbd;
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+    padding: 10px 18px;
+    font-size: 14px;
+    background: #003366;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #002b55;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+
+    .header {
+        position: static;
+        height: auto;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding-top: 20px;
+        grid-template-columns: 1fr;
+    }
+
+    .right-panel {
+        display: none;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        max-width: 100%;
+        padding: 12px;
+    }
+}
+/* =========================
+   GIS FULL WIDTH FIX
+========================= */
+
+/* GIS không dùng layout 2 cột */
+.gis-page .main {
+    grid-template-columns: 1fr !important;
+}
+
+/* Tắt dải phải */
+.gis-page .right-panel {
+    display: none;
+}
+
+/* Content GIS full chiều ngang */
+.gis-page .content {
+    max-width: 100% !important;
+    margin: 0;
+    padding: 24px 32px;
+}
+
+/* Card GIS full width */
+.gis-page .card {
+    width: 100%;
+}
+
+/* Map nằm ngang */
+.gis-page #map {
+    width: 100%;
+    height: 380px;   /* 👈 thấp – ngang */
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>WSMS – Ghi nhận hiện trường</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  WSMS – Ghi nhận hiện trường
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <a href="index.html">Trang chủ</a>
+  <a href="record.html">Ghi nhận</a>
+  <a href="lookup.html">Tra cứu</a>
+  <a href="strike.html">Sự cố va chạm</a>
+  <a href="gis.html">GIS</a>
+  <a href="dashboard.html">Dashboard</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- PL1 -->
+    <div class="card">
+      <h3>PL1 – Quan sát hiện trường</h3>
+
+      <div class="form-grid">
+        <div>
+          <label>Khu vực</label>
+          <input list="areas" id="area">
+          <datalist id="areas">
+            <option>Đầu 25R</option>
+            <option>Cuối 07L</option>
+            <option>Sân đỗ A2</option>
+          </datalist>
+        </div>
+
+        <div>
+          <label>Thời gian</label>
+          <input id="time">
+        </div>
+
+        <div>
+          <label>Ảnh chim</label>
+          <input type="file" id="imageInput" onchange="predictAI()">
+        </div>
+
+        <div>
+          <label>Loài chim</label>
+          <input id="species" placeholder="AI nhận dạng hoặc nhập tay">
+        </div>
+
+        <div>
+          <label>Số lượng</label>
+          <input id="quantity" type="number">
+        </div>
+
+        <div>
+          <label>Hoạt động</label>
+          <input list="acts" id="activity">
+          <datalist id="acts">
+            <option>Bay lượn</option>
+            <option>Đậu</option>
+            <option>Kiếm ăn</option>
+          </datalist>
+        </div>
+      </div>
+
+      <label>Ghi chú</label>
+      <textarea id="note"></textarea>
+
+      <div id="aiResult" class="ai-box">
+        Kết quả AI: chưa nhận dạng
+      </div>
+
+      <button onclick="savePL1()">Lưu PL1</button>
+    </div>
+
+    <!-- PL2 -->
+    <div class="card">
+      <h3>PL2 – Ghi nhận tổ chim</h3>
+
+      <div class="form-grid">
+        <div>
+          <label>Khu vực</label>
+          <input id="pl2_area">
+        </div>
+        <div>
+          <label>Vị trí</label>
+          <input id="pl2_location">
+        </div>
+        <div>
+          <label>Loài</label>
+          <input id="pl2_species">
+        </div>
+        <div>
+          <label>Tình trạng</label>
+          <input list="statusList" id="pl2_status">
+          <datalist id="statusList">
+            <option>Đang hoạt động</option>
+            <option>Không còn hoạt động</option>
+          </datalist>
+        </div>
+      </div>
+
+      <label>Ghi chú</label>
+      <textarea id="pl2_note"></textarea>
+
+      <button onclick="savePL2()">Lưu PL2</button>
+    </div>
+
+    <!-- PL4 -->
+    <div class="card">
+      <h3>PL4 – Biện pháp kiểm soát</h3>
+
+      <div class="form-grid">
+        <div>
+          <label>Biện pháp</label>
+          <input list="measures" id="pl4_measure">
+          <datalist id="measures">
+            <option>Pháo nổ</option>
+            <option>Xe tuần tra</option>
+            <option>Âm thanh xua đuổi</option>
+          </datalist>
+        </div>
+
+        <div>
+          <label>Tần suất</label>
+          <input id="pl4_freq">
+        </div>
+
+        <div>
+          <label>Hướng chim bay</label>
+          <input id="pl4_dir">
+        </div>
+
+        <div>
+          <label>Kết quả</label>
+          <input list="resultList" id="pl4_result">
+          <datalist id="resultList">
+            <option>Hiệu quả</option>
+            <option>Không hiệu quả</option>
+          </datalist>
+        </div>
+      </div>
+
+      <label>Ghi chú</label>
+      <textarea id="pl4_note"></textarea>
+
+      <button onclick="savePL4()">Lưu PL4</button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel"></div>
+
+</div>
+
+<script>
+const API_BACKEND = "http://127.0.0.1:5001";
+
+function setTime() {
+  document.getElementById("time").value = new Date().toLocaleString();
+}
+setTime();
+
+/* ===== AI ===== */
+async function predictAI() {
+  const input = document.getElementById("imageInput");
+  if (!input.files.length) return;
+
+  const formData = new FormData();
+  formData.append("image", input.files[0]);
+
+  const res = await fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    body: formData
+  });
+
+  const data = await res.json();
+  species.value = data.species;
+  aiResult.innerText = `Kết quả AI: ${data.species} (${data.confidence}%)`;
+}
+
+/* ===== SAVE FUNCTIONS ===== */
+function savePL1() {
+  fetch(API_BACKEND + "/pl1", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      time: time.value,
+      area: area.value,
+      species: species.value,
+      quantity: quantity.value,
+      note: note.value
+    })
+  }).then(() => alert("Đã lưu PL1"));
+}
+
+function savePL2() {
+  fetch(API_BACKEND + "/pl2", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      area: pl2_area.value,
+      location: pl2_location.value,
+      species: pl2_species.value,
+      status: pl2_status.value,
+      note: pl2_note.value,
+      time: new Date().toLocaleString()
+    })
+  }).then(() => alert("Đã lưu PL2"));
+}
+
+function savePL4() {
+  fetch(API_BACKEND + "/pl4", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      pl1_id: null,
+      measure: pl4_measure.value,
+      result: pl4_result.value,
+      note: pl4_note.value,
+      time: new Date().toLocaleString()
+    })
+  }).then(() => alert("Đã lưu PL4"));
+}
+</script>
+
+</body>
+</html>

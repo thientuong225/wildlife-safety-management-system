@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>WSMS – Sự cố va chạm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    WSMS – Báo cáo sự cố va chạm chim / động vật
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="index.html">Trang chủ</a>
+    <a href="record.html">Ghi nhận</a>
+    <a href="lookup.html">Tra cứu</a>
+    <a href="strike.html">Sự cố va chạm</a>
+    <a href="gis.html">GIS</a>
+    <a href="dashboard.html">Dashboard</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="content">
+
+        <div class="card">
+            <h3>PL5 – Báo cáo sự cố va chạm</h3>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Chuyến bay</label>
+                    <input id="flight" placeholder="VD: VN123">
+                </div>
+
+                <div>
+                    <label>Loại tàu bay</label>
+                    <input id="aircraft" placeholder="VD: A320, B787">
+                </div>
+
+                <div>
+                    <label>Giai đoạn bay</label>
+                    <select id="phase">
+                        <option value="">-- Chọn --</option>
+                        <option>Cất cánh</option>
+                        <option>Hạ cánh</option>
+                        <option>Bay bằng</option>
+                        <option>Lăn bánh</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Loài va chạm</label>
+                    <input id="species" placeholder="VD: chim én, cò trắng">
+                </div>
+
+                <div>
+                    <label>Mức độ thiệt hại</label>
+                    <select id="damage">
+                        <option value="">-- Chọn --</option>
+                        <option>Không thiệt hại</option>
+                        <option>Nhẹ</option>
+                        <option>Nặng</option>
+                        <option>Phải kiểm tra kỹ thuật</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Biện pháp xử lý</label>
+                    <input id="action" placeholder="VD: Kiểm tra động cơ">
+                </div>
+
+                <div class="full">
+                    <label>Ghi chú</label>
+                    <textarea id="note"></textarea>
+                </div>
+
+            </div>
+
+            <br>
+            <button onclick="save()">Lưu báo cáo sự cố</button>
+
+        </div>
+
+    </div>
+
+    <div class="right-panel"></div>
+
+</div>
+
+<script>
+const API = "http://127.0.0.1:5001";
+
+function save() {
+    if (!flight.value || !aircraft.value || !phase.value) {
+        alert("Vui lòng nhập đầy đủ thông tin bắt buộc");
+        return;
+    }
+
+    fetch(API + "/pl5", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            flight: flight.value.trim(),
+            aircraft: aircraft.value.trim(),
+            phase: phase.value,
+            species: species.value.trim(),
+            damage: damage.value,
+            action: action.value.trim(),
+            note: note.value.trim(),
+            time: new Date().toLocaleString()
+        })
+    })
+    .then(res => {
+        if (!res.ok) throw new Error();
+        alert("Đã lưu báo cáo sự cố");
+
+        flight.value = "";
+        aircraft.value = "";
+        phase.value = "";
+        species.value = "";
+        damage.value = "";
+        action.value = "";
+        note.value = "";
+    })
+    .catch(() => alert("Lỗi khi lưu báo cáo sự cố"));
+}
+</script>
+
+</body>
+</html>

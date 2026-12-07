@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>WSMS – Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #d0d7de;
+        }
+
+        .stat-box h2 {
+            margin: 0;
+            font-size: 28px;
+            color: #003366;
+        }
+
+        .stat-box p {
+            margin: 6px 0 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        canvas {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    WSMS – Dashboard tổng hợp
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <a href="index.html">Trang chủ</a>
+    <a href="record.html">Ghi nhận</a>
+    <a href="lookup.html">Tra cứu</a>
+    <a href="strike.html">Sự cố va chạm</a>
+    <a href="gis.html">GIS</a>
+    <a href="dashboard.html">Dashboard</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="content">
+
+        <!-- STATISTICS -->
+        <div class="stats">
+
+            <div class="stat-box">
+                <h2 id="pl1">0</h2>
+                <p>Lần quan sát (PL1)</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="pl2">0</h2>
+                <p>Tổ chim (PL2)</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="pl5">0</h2>
+                <p>Sự cố va chạm (PL5)</p>
+            </div>
+
+            <div class="stat-box">
+                <h2 id="risk">-</h2>
+                <p>Mức rủi ro gần nhất</p>
+            </div>
+
+        </div>
+
+        <!-- CHART -->
+        <div class="card">
+            <h3>Xu hướng hoạt động ĐVHD</h3>
+            <canvas id="chart" height="100"></canvas>
+        </div>
+
+    </div>
+
+    <div class="right-panel"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const API = "http://127.0.0.1:5001";
+
+/* ======================
+   LOAD SUMMARY
+====================== */
+fetch(API + "/report/summary")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("pl1").innerText = data.pl1;
+        document.getElementById("pl2").innerText = data.pl2;
+        document.getElementById("pl5").innerText = data.pl5;
+        document.getElementById("risk").innerText =
+            data.risk ? data.risk[0] : "Chưa đánh giá";
+    });
+
+/* ======================
+   SIMPLE DEMO CHART
+====================== */
+const ctx = document.getElementById("chart").getContext("2d");
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: ["Tuần 1", "Tuần 2", "Tuần 3", "Tuần 4"],
+        datasets: [{
+            label: "Số lần quan sát",
+            data: [5, 9, 6, 12],
+            borderColor: "#003366",
+            backgroundColor: "rgba(0,51,102,0.1)",
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

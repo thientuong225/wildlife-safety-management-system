@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+numpy
+Pillow
+tensorflow
+pandas
+openpyxl
+requests

@@ -1,3 +1,4 @@
+import io
 import os
 import sqlite3
 import pandas as pd
@@ -132,7 +133,7 @@ def delete_pl4(id):
     db.close()
     return jsonify({"status": "pl4 deleted"})
 
-# ================== PL5 – STRIKE REPORT (BỔ SUNG) ==================
+# ================== PL5 – SỰ CỐ VA CHẠM ==================
 @app.route("/pl5", methods=["POST"])
 @cross_origin()
 def save_pl5():
@@ -209,20 +210,21 @@ def export_full_excel():
 
     db.close()
 
-    file_path = "WSMS_Report.xlsx"
-    with pd.ExcelWriter(file_path, engine="openpyxl") as writer:
+    output = io.BytesIO()
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
         df_pl1.to_excel(writer, sheet_name="PL1_QuanSat", index=False)
         df_pl2.to_excel(writer, sheet_name="PL2_ToChim", index=False)
         df_pl4.to_excel(writer, sheet_name="PL4_BienPhap", index=False)
         df_pl5.to_excel(writer, sheet_name="PL5_SuCoVaCham", index=False)
 
+    output.seek(0)
     return send_file(
-        file_path,
+        output,
         as_attachment=True,
         download_name="WSMS_BaoCaoTongHop.xlsx"
     )
 
 # ================== RUN ==================
 if __name__ == "__main__":
-    print("BACKEND WSMS FINAL STARTED")
+    print("WSMS backend started")
     app.run(port=5001, debug=True)

@@ -23,7 +23,7 @@ CLASSES = [
 ]
 
 def predict(img_path):
-    img = Image.open(img_path).resize((224,224))
+    img = Image.open(img_path).convert("RGB").resize((224,224))
     img = np.array(img)/255.0
     img = np.expand_dims(img, axis=0)
 

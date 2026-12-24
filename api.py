@@ -11,7 +11,7 @@ from PIL import Image
 import io
 
 app = Flask(__name__)
-CORS(app)   # <<< DÒNG QUAN TRỌNG
+CORS(app)
 
 
 # Load model
@@ -36,7 +36,7 @@ def predict():
         return jsonify({"error": "No image uploaded"}), 400
 
     file = request.files["image"]
-    img = Image.open(io.BytesIO(file.read())).resize((224,224))
+    img = Image.open(io.BytesIO(file.read())).convert("RGB").resize((224,224))
     img = np.array(img) / 255.0
     img = np.expand_dims(img, axis=0)
 

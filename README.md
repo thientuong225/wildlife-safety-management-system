@@ -57,7 +57,7 @@ The repository includes `bird_vn_10_loai.h5` and a sample image `test.jpg`. The 
 
 ```text
 .
-├── backend/                   # Flask API and data-management components
+├── backend/                   # Flask API and SQLite database with sample records
 ├── docs/                      # Screenshots used in this README
 ├── frontend/                  # Browser interface
 ├── api.py                     # Bird image-classification API (port 5000)
@@ -109,7 +109,7 @@ From the repository root:
 python backend/app.py
 ```
 
-The backend is configured to listen on `http://127.0.0.1:5001`. It uses SQLite. Make sure the database and required tables are initialized before using the record-management endpoints.
+The backend is configured to listen on `http://127.0.0.1:5001`. It uses SQLite. The included `backend/database.db` already has the tables and a few sample records.
 
 ### 3. Start the bird-classification API
 

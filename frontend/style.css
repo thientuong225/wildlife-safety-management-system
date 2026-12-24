@@ -62,7 +62,7 @@ body {
 ========================= */
 .main {
     margin-left: 220px;
-    padding-top: 100px;        /* ✅ TÁCH XA HEADER RÕ RÀNG */
+    padding-top: 100px;        /* Chừa chỗ cho header cố định */
     display: grid;
     grid-template-columns: 1fr 120px;
     min-height: calc(100vh - 60px);
@@ -93,7 +93,7 @@ body {
     margin-bottom: 28px;
 }
 
-/* ✅ ĐẨY CARD ĐẦU TIÊN XUỐNG THÊM */
+/* Khoảng cách phía trên của card đầu tiên */
 .content > .card:first-child,
 .content > .section:first-child {
     margin-top: 20px;

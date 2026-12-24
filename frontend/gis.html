@@ -11,10 +11,10 @@
     />
 
     <style>
-        /* MAP NGANG – RỘNG, THẤP */
+        /* Bản đồ dạng chữ nhật ngang */
         #map {
             width: 100%;
-            height: 360px;          /* 👈 THẤP → THÀNH HÌNH CHỮ NHẬT NGANG */
+            height: 360px;
             border-radius: 8px;
         }
 
@@ -78,7 +78,7 @@
 const map = L.map("map").setView([10.0452, 105.7469], 14); // Cần Thơ
 
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: ""
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
 /* ======================

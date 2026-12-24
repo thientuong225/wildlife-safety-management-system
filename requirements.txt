@@ -3,6 +3,8 @@ Flask-Cors
 numpy
 Pillow
 tensorflow
+tf-keras
+scipy
 pandas
 openpyxl
 requests

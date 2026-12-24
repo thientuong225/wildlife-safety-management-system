@@ -19,6 +19,18 @@ The application combines a browser-based frontend, a Flask data-management backe
 - **Excel export:** exports records into separate worksheets.
 - **GIS and dashboard views:** provide map and chart interfaces. Their current markers and chart values are illustrative demonstration data.
 
+## Screenshots
+
+The interface is in Vietnamese. All records shown are sample data.
+
+**Field record page.** After a photo is chosen, the classification API fills in the species and shows a confidence score. The photo used here comes from the project's own image set, so this score does not measure accuracy.
+
+![Field record page with the predicted species filled in](docs/record-page.png)
+
+**Dashboard page.** The record counts come from the backend. The chart uses fixed demonstration values.
+
+![Dashboard page with record counts and a line chart](docs/dashboard-page.png)
+
 ## Technology stack
 
 | Area | Technologies |
@@ -46,6 +58,7 @@ The repository includes `bird_vn_10_loai.h5` and a sample image `test.jpg`. The 
 ```text
 .
 ├── backend/                   # Flask API and data-management components
+├── docs/                      # Screenshots used in this README
 ├── frontend/                  # Browser interface
 ├── api.py                     # Bird image-classification API (port 5000)
 ├── bird_vn_10_loai.h5         # Trained model used by the inference API
@@ -85,6 +98,8 @@ Install packages:
 ```bash
 pip install -r requirements.txt
 ```
+
+The included model was saved with Keras 2, which current TensorFlow versions no longer load by default. For this reason `requirements.txt` includes `tf-keras`, and `api.py`, `predict.py` and `train.py` set `TF_USE_LEGACY_KERAS=1`.
 
 ### 2. Start the data-management backend
 

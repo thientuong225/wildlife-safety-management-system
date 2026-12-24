@@ -1,3 +1,8 @@
+import os
+
+# The included .h5 model was saved with Keras 2, so load it with the legacy Keras package.
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 import tensorflow as tf
 import numpy as np
 from PIL import Image

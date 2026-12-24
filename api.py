@@ -1,3 +1,8 @@
+import os
+
+# The included .h5 model was saved with Keras 2, so load it with the legacy Keras package.
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 import tensorflow as tf

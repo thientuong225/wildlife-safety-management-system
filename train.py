@@ -1,3 +1,8 @@
+import os
+
+# Train with the legacy Keras package so the saved .h5 model loads in api.py and predict.py.
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
 import tensorflow as tf
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.applications import MobileNetV2
